@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rulesRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@drawable/bg_arena_screen">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="@dimen/screen_padding">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical"
+        app:layout_constraintWidth_max="@dimen/rules_content_width" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <TextView android:id="@+id/rulesTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/rules" android:textColor="@color/title"
+            android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium" android:layout_marginBottom="@dimen/section_gap" />
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/rulesTabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            app:tabMode="fixed"
+            app:tabIndicatorColor="@color/primary"
+            app:tabSelectedTextColor="@color/primary"
+            app:tabTextColor="@color/subtitle">
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rules_description" />
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rules_illustration" />
+        </com.google.android.material.tabs.TabLayout>
+        <include layout="@layout/rules_panels" />
+        <com.example.game2048.ui.GlassButton android:id="@+id/backToGame" style="@style/GameAction.Stats"
+            android:text="@string/back_to_game" android:layout_marginTop="@dimen/section_gap" />
+    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

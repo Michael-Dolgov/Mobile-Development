@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/background_top" />
+    <item android:drawable="@drawable/game_mark" />
+</layer-list>

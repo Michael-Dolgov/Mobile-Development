@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="195dp" android:height="54dp" android:viewportWidth="260" android:viewportHeight="72">
+    <path android:fillColor="@color/tile_4" android:pathData="M12,8h40q8,0 8,8v40q0,8 -8,8h-40q-8,0 -8,-8v-40q0,-8 8,-8zM102,8h40q8,0 8,8v40q0,8 -8,8h-40q-8,0 -8,-8v-40q0,-8 8,-8z" />
+    <path android:fillColor="@color/tile_32" android:pathData="M208,8h40q8,0 8,8v40q0,8 -8,8h-40q-8,0 -8,-8v-40q0,-8 8,-8z" />
+    <path android:strokeColor="@color/tile_text_light" android:strokeWidth="4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M23,29c0,-9 18,-10 18,0c0,5 -4,8 -9,12l-9,8h18M113,29c0,-9 18,-10 18,0c0,5 -4,8 -9,12l-9,8h18" />
+    <path android:strokeColor="@color/primary" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M71,36h12M77,30v12M162,36h23M178,29l7,7 -7,7" />
+    <path android:strokeColor="@color/tile_text_dark" android:strokeWidth="4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M233,49v-26l-16,18h20" />
+</vector>

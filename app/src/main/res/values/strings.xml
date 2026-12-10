@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">2048</string>
+    <string name="start_game">Начать игру</string>
+    <string name="about_game">Что такое 2048?</string>
+    <string name="about_game_url">https://ru.wikipedia.org/wiki/2048_(игра)</string>
+    <string name="no_browser">Нет приложения для открытия ссылки.</string>
+    <string name="back_to_game">Вернуться к игре</string>
+    <string name="language_ru" translatable="false">Русский</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="active_language_tag">ru</string>
+    <string name="game_mode">КЛАССИКА · 4 × 4</string>
+    <string name="subtitle">Демополе · цель — плитка <b>2048</b></string>
+    <string name="score_label">СЧЁТ</string>
+    <string name="best_label">РЕКОРД</string>
+    <string name="tile_position">Плитка %1$d, ряд %2$d, столбец %3$d</string>
+    <string name="cd_new_game">Новая игра</string>
+    <string name="cd_stats">Статистика</string>
+    <string name="history_title">История игр</string>
+    <string name="history_hint">Нажмите на запись, чтобы изменить её. Удерживайте, чтобы удалить.</string>
+    <string name="history_add">Добавить результат</string>
+    <string name="history_choose_tile">Максимальная плитка</string>
+    <string name="history_edit_tile">Игра №%1$d · максимальная плитка</string>
+    <string name="history_save">Сохранить</string>
+    <string name="history_delete_title">Удалить игру №%1$d из истории?</string>
+    <string name="history_delete">Удалить</string>
+    <string name="history_write_error">Не удалось изменить историю игр.</string>
+    <string name="history_missing">Записи уже нет в истории.</string>
+    <string name="history_game_number">Игра №%1$d</string>
+    <string name="history_max_tile">Максимальная плитка: %1$d</string>
+    <string name="history_loading">Загрузка истории…</string>
+    <string name="history_empty">Завершённых игр пока нет.</string>
+    <string name="history_error">Не удалось загрузить историю игр.</string>
+    <string name="cd_pause">Пауза</string>
+    <string name="resume">Продолжить</string>
+    <string name="paused">Игра на паузе</string>
+    <string name="stats_details">Счёт: %1$d\nРекорд: %2$d\nЛучшая плитка на поле: %3$d</string>
+    <string name="close">Закрыть</string>
+    <string name="settings">Настройки: язык приложения</string>
+    <string name="more">Меню игры</string>
+    <string name="rules">Правила игры</string>
+    <string name="rules_description">Описание</string>
+    <string name="rules_illustration">Схема</string>
+    <string name="rule_merge">Плитки одного номинала складываются: <b>2 + 2 = 4</b>.</string>
+    <string name="rule_goal">Сдвигайте всё поле к одному из краёв. При встрече две одинаковые плитки объединяются в одну. Цель — собрать <b>2048</b>.</string>
+    <string name="rule_demo">Сейчас поле демонстрационное: ходы и начисление очков ещё не включены.</string>
+</resources>

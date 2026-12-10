@@ -1,0 +1,4 @@
+<resources>
+    <!-- In a narrow split-screen window, keep a single scrollable column even in landscape. -->
+    <item name="activity_main" type="layout">@layout/game_screen_wide</item>
+</resources>

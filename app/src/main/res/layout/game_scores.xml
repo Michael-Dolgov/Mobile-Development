@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:baselineAligned="false">
+    <LinearLayout style="@style/GameScoreCard">
+        <TextView style="@style/GameScoreLabel" android:text="@string/score_label" />
+        <TextView android:id="@+id/scoreValue" style="@style/GameScoreValue" />
+    </LinearLayout>
+    <LinearLayout style="@style/GameScoreCard" android:layout_marginStart="@dimen/control_gap">
+        <TextView style="@style/GameScoreLabel" android:text="@string/best_label" />
+        <TextView android:id="@+id/bestValue" style="@style/GameScoreValue" android:textColor="@color/primary" />
+    </LinearLayout>
+</LinearLayout>

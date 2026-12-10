@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="active_language_tag">en</string>
+    <string name="start_game">Start game</string>
+    <string name="about_game">What is 2048?</string>
+    <string name="about_game_url">https://en.wikipedia.org/wiki/2048_(video_game)</string>
+    <string name="no_browser">No app is available to open this link.</string>
+    <string name="back_to_game">Back to game</string>
+    <string name="game_mode">CLASSIC · 4 × 4</string>
+    <string name="subtitle">Demo board · target tile: <b>2048</b></string>
+    <string name="score_label">SCORE</string>
+    <string name="best_label">BEST</string>
+    <string name="tile_position">Tile %1$d, row %2$d, column %3$d</string>
+    <string name="cd_new_game">New game</string>
+    <string name="cd_stats">Statistics</string>
+    <string name="history_title">Game history</string>
+    <string name="history_hint">Tap an entry to edit it. Touch and hold to delete it.</string>
+    <string name="history_add">Add result</string>
+    <string name="history_choose_tile">Highest tile</string>
+    <string name="history_edit_tile">Game #%1$d · highest tile</string>
+    <string name="history_save">Save</string>
+    <string name="history_delete_title">Delete game #%1$d from history?</string>
+    <string name="history_delete">Delete</string>
+    <string name="history_write_error">Could not update game history.</string>
+    <string name="history_missing">This entry is no longer in the history.</string>
+    <string name="history_game_number">Game #%1$d</string>
+    <string name="history_max_tile">Highest tile: %1$d</string>
+    <string name="history_loading">Loading history…</string>
+    <string name="history_empty">No completed games yet.</string>
+    <string name="history_error">Could not load game history.</string>
+    <string name="cd_pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="paused">Game paused</string>
+    <string name="stats_details">Score: %1$d\nBest: %2$d\nHighest tile on the board: %3$d</string>
+    <string name="close">Close</string>
+    <string name="settings">Settings: app language</string>
+    <string name="more">Game menu</string>
+    <string name="rules">How to play</string>
+    <string name="rules_description">Overview</string>
+    <string name="rules_illustration">Diagram</string>
+    <string name="rule_merge">Tiles with the same number add up: <b>2 + 2 = 4</b>.</string>
+    <string name="rule_goal">Slide the board toward any edge. Two equal tiles merge when they meet. The goal is to make a <b>2048</b> tile.</string>
+    <string name="rule_demo">This is a demo board. Moves and scoring are not enabled yet.</string>
+</resources>

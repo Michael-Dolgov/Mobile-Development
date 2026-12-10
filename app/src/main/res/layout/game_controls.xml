@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <com.example.game2048.ui.GlassButton android:id="@+id/newGameButton" style="@style/GameAction.New"
+        android:text="@string/cd_new_game" app:icon="@drawable/ic_refresh" />
+    <LinearLayout android:id="@+id/secondaryActions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/control_gap"
+        android:baselineAligned="false" android:orientation="horizontal">
+        <com.example.game2048.ui.GlassButton android:id="@+id/pauseButton" style="@style/GameAction.Pause"
+            android:layout_width="0dp" android:layout_weight="1" android:text="@string/cd_pause" app:icon="@drawable/ic_pause" />
+        <com.example.game2048.ui.GlassButton android:id="@+id/statsButton" style="@style/GameAction.Stats"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="@dimen/control_gap"
+            android:text="@string/cd_stats" app:icon="@drawable/ic_stats" />
+    </LinearLayout>
+</LinearLayout>

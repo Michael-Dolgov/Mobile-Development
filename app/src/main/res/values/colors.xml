@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#100D17</color>
+    <color name="background_top">#21182E</color>
+    <color name="surface">#211C2B</color>
+    <color name="pause_scrim">#E0241B30</color>
+    <color name="surface_high">#30273D</color>
+    <color name="title">#F7F1FF</color>
+    <color name="subtitle">#CCC0D8</color>
+    <color name="primary">#D2B4FF</color>
+    <color name="on_primary">#241436</color>
+    <color name="outline">#9B8AAE</color>
+    <color name="outline_soft">#568C77A6</color>
+    <color name="glass_edge">#87A890C7</color>
+    <color name="glass_primary">#E0D0B0FF</color>
+    <color name="glass_pause">#6567518B</color>
+    <color name="glass_stats">#4D515170</color>
+    <color name="glass_icon">#442F263D</color>
+    <color name="glass_ripple">#32F5EBFF</color>
+    <color name="glass_ripple_dark">#302A153F</color>
+    <color name="ambient_glow">#334D2B75</color>
+    <color name="ambient_clear">#004D2B75</color>
+
+    <color name="cell_empty">#251F30</color>
+    <color name="cell_edge">#45384F</color>
+    <color name="tile_text_dark">#20142D</color>
+    <color name="tile_text_light">#FAF5FF</color>
+    <color name="tile_2">#3A3047</color>
+    <color name="tile_4">#4C3B63</color>
+    <color name="tile_8">#654B89</color>
+    <color name="tile_16">#B394DD</color>
+    <color name="tile_32">#D3B2FC</color>
+    <color name="tile_64">#E4CAFF</color>
+    <color name="tile_128">#AEA5F6</color>
+    <color name="tile_256">#A89AE8</color>
+    <color name="tile_512">#D2ACF4</color>
+    <color name="tile_1024">#EDC4F1</color>
+    <color name="tile_2048">#FFE3F7</color>
+</resources>

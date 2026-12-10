@@ -1,0 +1,3 @@
+<resources>
+    <dimen name="rules_content_width">@dimen/wide_content_width</dimen>
+</resources>
