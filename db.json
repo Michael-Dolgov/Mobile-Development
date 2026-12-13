@@ -1,0 +1,32 @@
+{
+  "leaderboard": [
+    {
+      "id": 1,
+      "name": "TileFox",
+      "score": 18420
+    },
+    {
+      "id": 2,
+      "name": "VioletMerge",
+      "score": 15280
+    },
+    {
+      "id": 3,
+      "name": "GridPilot",
+      "score": 11760
+    },
+    {
+      "id": 4,
+      "name": "NovaTile",
+      "score": 9440
+    },
+    {
+      "id": 5,
+      "name": "MergeMint",
+      "score": 7280
+    }
+  ],
+  "gamesCount": {
+    "count": 427
+  }
+}
