@@ -4,6 +4,7 @@ import android.content.Context
 import android.database.Cursor
 import androidx.annotation.WorkerThread
 import com.example.game2048.history.db.GameHistoryDbHelper
+import java.util.concurrent.Executors
 
 interface GameHistoryReader {
     /** Caller owns the returned cursor until it is handed to CursorAdapter. */
@@ -12,15 +13,21 @@ interface GameHistoryReader {
 }
 
 interface GameHistoryWriter {
-    @WorkerThread fun insertResult(finishedAtMillis: Long, maxTile: Int): Long
     @WorkerThread fun updateResult(result: GameResult): Boolean
     @WorkerThread fun deleteById(id: Long): Boolean
 }
 
+interface GameProgressStore {
+    @WorkerThread fun bestScore(): Int
+    @WorkerThread fun saveBest(score: Int)
+    @WorkerThread fun finishGame(gameId: String, finishedAt: Long, maxTile: Int, score: Int)
+}
+
 /** All screens share one helper. SQL and the schema live in history.db. */
 class GameHistoryRepository private constructor(db: GameHistoryDbHelper) :
-    GameHistoryReader by db, GameHistoryWriter by db {
+    GameHistoryReader by db, GameHistoryWriter by db, GameProgressStore by db {
     companion object {
+        internal val worker = Executors.newSingleThreadExecutor()
         private var instance: GameHistoryRepository? = null
 
         @Synchronized fun get(context: Context): GameHistoryRepository =

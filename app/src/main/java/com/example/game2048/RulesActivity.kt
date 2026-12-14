@@ -9,13 +9,11 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
 import com.example.game2048.ui.RulesDescriptionFragment
 import com.example.game2048.ui.RulesIllustrationFragment
-import com.example.game2048.ui.RulesTiltListener
 import com.example.game2048.ui.applyGameInsets
 import com.google.android.material.tabs.TabLayout
 
 class RulesActivity : AppCompatActivity() {
     private lateinit var tabs: TabLayout
-    private var tiltListener: RulesTiltListener? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,8 +33,6 @@ class RulesActivity : AppCompatActivity() {
 
         val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         showRules(showBoth = landscape)
-        // A portrait window can stay vertical when system auto-rotation is locked.
-        if (!landscape) tiltListener = RulesTiltListener(tabs, ::showRules)
     }
 
     private fun showRules(showBoth: Boolean) {
@@ -62,16 +58,6 @@ class RulesActivity : AppCompatActivity() {
             transaction.remove(side)
         }
         if (!transaction.isEmpty) transaction.commitNow()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        tiltListener?.start()
-    }
-
-    override fun onPause() {
-        tiltListener?.stop()
-        super.onPause()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

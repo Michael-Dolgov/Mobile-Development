@@ -3,11 +3,12 @@ package com.example.game2048.history.db
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
-import android.database.sqlite.SQLiteException
+import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteOpenHelper
 import android.provider.BaseColumns
 import com.example.game2048.history.GameHistoryReader
 import com.example.game2048.history.GameHistoryWriter
+import com.example.game2048.history.GameProgressStore
 import com.example.game2048.history.GameResult
 import com.example.game2048.history.db.GameResultsTable.FINISHED
 import com.example.game2048.history.db.GameResultsTable.ID
@@ -24,11 +25,11 @@ internal object GameResultsTable {
 
 internal class GameHistoryDbHelper(context: Context) :
     SQLiteOpenHelper(context.applicationContext, DATABASE_NAME, null, DATABASE_VERSION),
-    GameHistoryReader, GameHistoryWriter {
+    GameHistoryReader, GameHistoryWriter, GameProgressStore {
 
     companion object {
         const val DATABASE_NAME = "game_history.db"
-        private const val DATABASE_VERSION = 1
+        private const val DATABASE_VERSION = 2
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -45,15 +46,48 @@ internal class GameHistoryDbHelper(context: Context) :
         db.execSQL(seed, arrayOf<Any>("2026-11-30 12:00:00", 256))
         db.execSQL(seed, arrayOf<Any>("2026-12-01 12:00:00", 128))
         db.execSQL(seed, arrayOf<Any>("2026-12-02 12:00:00", 512))
+        addGameProgress(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Version 1 has no earlier schema. Require an explicit, non-destructive migration.
-        throw SQLiteException("Missing game history migration: $oldVersion -> $newVersion")
+        if (oldVersion < 2) addGameProgress(db)
     }
 
-    override fun insertResult(finishedAtMillis: Long, maxTile: Int): Long =
-        writableDatabase.insertOrThrow(NAME, null, GameResultMapper.values(finishedAtMillis, maxTile))
+    private fun addGameProgress(db: SQLiteDatabase) {
+        db.execSQL("""
+            CREATE TABLE game_records (
+                _id INTEGER PRIMARY KEY CHECK (_id = 1),
+                best_score INTEGER NOT NULL CHECK (best_score >= 0)
+            )
+        """.trimIndent())
+        db.execSQL("INSERT INTO game_records (_id, best_score) VALUES (1, 0)")
+        // Existing and manually entered results have no game ID.
+        db.execSQL("ALTER TABLE $NAME ADD COLUMN game_id TEXT")
+        db.execSQL("CREATE UNIQUE INDEX game_results_game_id ON $NAME (game_id)")
+    }
+
+    override fun bestScore(): Int =
+        DatabaseUtils.longForQuery(readableDatabase, "SELECT best_score FROM game_records WHERE _id = 1", null).toInt()
+
+    override fun saveBest(score: Int) {
+        writableDatabase.execSQL("UPDATE game_records SET best_score = MAX(best_score, ?) WHERE _id = 1", arrayOf(score))
+    }
+
+    override fun finishGame(gameId: String, finishedAt: Long, maxTile: Int, score: Int) {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            saveBest(score)
+            // A restored pending save can retry safely, including after process death.
+            db.execSQL("""
+                INSERT INTO $NAME (game_id, $FINISHED, $TILE)
+                SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM $NAME WHERE game_id = ?)
+            """.trimIndent(), arrayOf<Any>(gameId, finishedAt, maxTile, gameId))
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
 
     override fun queryHistory(): Cursor {
         val cursor = readableDatabase.query(

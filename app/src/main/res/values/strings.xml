@@ -10,16 +10,22 @@
     <string name="language_en" translatable="false">English</string>
     <string name="active_language_tag">ru</string>
     <string name="game_mode">КЛАССИКА · 4 × 4</string>
-    <string name="subtitle">Демополе · цель — плитка <b>2048</b></string>
+    <string name="subtitle">Сдвигайте плитки свайпом, чтобы собрать <b>2048</b></string>
     <string name="score_label">СЧЁТ</string>
     <string name="best_label">РЕКОРД</string>
     <string name="tile_position">Плитка %1$d, ряд %2$d, столбец %3$d</string>
     <string name="cd_new_game">Новая игра</string>
     <string name="cd_stats">Статистика</string>
     <string name="history_title">История игр</string>
+    <string name="online_stats_title">Онлайн-статистика</string>
+    <string name="online_stats_demo">Демонстрационные данные</string>
+    <string name="online_stats_loading">Загружаем статистику…</string>
+    <string name="online_stats_error">Не удалось загрузить статистику.</string>
+    <string name="online_stats_retry">Повторить</string>
+    <string name="online_stats_empty">Таблица лидеров пока пуста.</string>
+    <string name="online_stats_count">Всего партий: %1$d</string>
+    <string name="online_stats_row">%1$d. %2$s — %3$d очков</string>
     <string name="history_hint">Нажмите на запись, чтобы изменить её. Удерживайте, чтобы удалить.</string>
-    <string name="history_add">Добавить результат</string>
-    <string name="history_choose_tile">Максимальная плитка</string>
     <string name="history_edit_tile">Игра №%1$d · максимальная плитка</string>
     <string name="history_save">Сохранить</string>
     <string name="history_delete_title">Удалить игру №%1$d из истории?</string>
@@ -34,7 +40,9 @@
     <string name="cd_pause">Пауза</string>
     <string name="resume">Продолжить</string>
     <string name="paused">Игра на паузе</string>
-    <string name="stats_details">Счёт: %1$d\nРекорд: %2$d\nЛучшая плитка на поле: %3$d</string>
+    <string name="game_won">Вы собрали 2048! Можно продолжить игру.</string>
+    <string name="game_over">Ходов больше нет. Начните новую игру.</string>
+    <string name="progress_error">Ошибка сохранения или загрузки результатов. Приложение повторит попытку при возвращении к игре.</string>
     <string name="close">Закрыть</string>
     <string name="settings">Настройки: язык приложения</string>
     <string name="more">Меню игры</string>
@@ -43,5 +51,5 @@
     <string name="rules_illustration">Схема</string>
     <string name="rule_merge">Плитки одного номинала складываются: <b>2 + 2 = 4</b>.</string>
     <string name="rule_goal">Сдвигайте всё поле к одному из краёв. При встрече две одинаковые плитки объединяются в одну. Цель — собрать <b>2048</b>.</string>
-    <string name="rule_demo">Сейчас поле демонстрационное: ходы и начисление очков ещё не включены.</string>
+    <string name="rule_scoring">За слияние начисляются очки по значению новой плитки. После каждого удачного хода появляется 2 или 4.</string>
 </resources>

@@ -6,5 +6,5 @@
 
     <TextView style="@style/GameRuleText" android:text="@string/rule_merge" />
     <TextView style="@style/GameRuleText" android:text="@string/rule_goal" />
-    <TextView style="@style/GameRuleText" android:text="@string/rule_demo" android:textColor="@color/primary" />
+    <TextView style="@style/GameRuleText" android:text="@string/rule_scoring" android:textColor="@color/primary" />
 </LinearLayout>

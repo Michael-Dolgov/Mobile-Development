@@ -8,11 +8,14 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.core.graphics.ColorUtils
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.scrollTo
+import androidx.test.espresso.action.ViewActions.swipeLeft
+import androidx.test.espresso.action.ViewActions.swipeRight
 import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
@@ -22,6 +25,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.game2048.game.GameUiState
 import com.example.game2048.game.GameViewModel
+import com.example.game2048.game.GameStatus
+import com.example.game2048.history.GameHistoryRepository
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -68,11 +73,7 @@ class GameScreenTest {
         scenario.recreate()
         onView(withId(R.id.pauseButton)).check(matches(withText(R.string.resume)))
         tap(R.id.statsButton)
-        scenario.onActivity { a ->
-            val dialog = a.supportFragmentManager.findFragmentByTag("stats") as androidx.fragment.app.DialogFragment
-            val message = requireNotNull(dialog.requireDialog().findViewById<TextView>(android.R.id.message))
-            assertEquals(a.getString(R.string.stats_details, 0, 0, 32), message.text.toString())
-        }
+        onView(withText(R.string.history_title)).check(matches(isDisplayed()))
         pressBack()
         tap(R.id.newGameButton)
         scenario.onActivity { a -> assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO, a.findViewById<View>(R.id.board).importantForAccessibility) }
@@ -93,7 +94,7 @@ class GameScreenTest {
                 tap(R.id.moreButton)
                 onView(withText("English")).check(doesNotExist())
                 onView(withText("Правила игры")).perform(click())
-                onView(withText(R.string.rule_demo)).check(matches(withText(R.string.rule_demo)))
+                onView(withText(R.string.rule_scoring)).check(matches(withText(R.string.rule_scoring)))
                 pressBack()
                 tap(R.id.settingsButton)
                 onView(withText("English")).perform(click())
@@ -108,13 +109,42 @@ class GameScreenTest {
 
     @Test fun viewModelUsesTheSavedSnapshotAndResetsOnlyTheCurrentRun() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            val before = GameUiState.demo(90).copy(score = 64)
-            val handle = SavedStateHandle(mapOf("game" to before))
-            val model = GameViewModel(handle)
+            val before = GameUiState(listOf(16, 8) + List(14) { 0 }, best = 90, score = 64)
+            val handle = SavedStateHandle(mapOf("activeGame" to before))
+            val model = GameViewModel(handle, GameHistoryRepository.get(InstrumentationRegistry.getInstrumentation().targetContext))
             model.togglePause()
-            assertEquals(before.copy(paused = true), handle.get<GameUiState>("game"))
+            assertEquals(before.copy(status = GameStatus.PAUSED), handle.get<GameUiState>("activeGame"))
             model.newGame()
-            assertEquals(GameUiState.demo(best = 90), model.state.value)
+            val next = requireNotNull(model.state.value)
+            assertEquals(90, next.best)
+            assertEquals(0, next.score)
+            assertEquals(GameStatus.PLAYING, next.status)
+            assertEquals(2, next.cells.count { it > 0 })
+        }
+    }
+
+    @Test fun swipeOnBoardChangesTheDisplayedGame() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            lateinit var before: GameUiState
+            scenario.onActivity { activity ->
+                before = requireNotNull(ViewModelProvider(activity)[GameViewModel::class.java].state.value)
+            }
+            // Of the two horizontal moves at least one must change a two-tile board.
+            val leftChanges = before.cells.chunked(4).any { row ->
+                val tiles = row.filter { it > 0 }
+                row.take(tiles.size) != tiles || tiles.zipWithNext().any { (a, b) -> a == b }
+            }
+            onView(withId(R.id.board)).perform(scrollTo(), if (leftChanges) swipeLeft() else swipeRight())
+            scenario.onActivity { activity ->
+                val after = requireNotNull(ViewModelProvider(activity)[GameViewModel::class.java].state.value)
+                assertTrue(after.cells.sum() - before.cells.sum() in setOf(2, 4))
+                val board = activity.findViewById<LinearLayout>(R.id.board)
+                val displayed = (0 until 16).map { i ->
+                    val row = board.getChildAt(i / 4) as LinearLayout
+                    (row.getChildAt(i % 4) as TextView).text.toString().toIntOrNull() ?: 0
+                }
+                assertEquals(after.cells, displayed)
+            }
         }
     }
 

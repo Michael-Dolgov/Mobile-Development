@@ -7,16 +7,22 @@
     <string name="no_browser">No app is available to open this link.</string>
     <string name="back_to_game">Back to game</string>
     <string name="game_mode">CLASSIC · 4 × 4</string>
-    <string name="subtitle">Demo board · target tile: <b>2048</b></string>
+    <string name="subtitle">Swipe to merge tiles and reach <b>2048</b></string>
     <string name="score_label">SCORE</string>
     <string name="best_label">BEST</string>
     <string name="tile_position">Tile %1$d, row %2$d, column %3$d</string>
     <string name="cd_new_game">New game</string>
     <string name="cd_stats">Statistics</string>
     <string name="history_title">Game history</string>
+    <string name="online_stats_title">Online statistics</string>
+    <string name="online_stats_demo">Demo data</string>
+    <string name="online_stats_loading">Loading statistics…</string>
+    <string name="online_stats_error">Could not load statistics.</string>
+    <string name="online_stats_retry">Retry</string>
+    <string name="online_stats_empty">The leaderboard is empty.</string>
+    <string name="online_stats_count">Total games: %1$d</string>
+    <string name="online_stats_row">%1$d. %2$s — %3$d points</string>
     <string name="history_hint">Tap an entry to edit it. Touch and hold to delete it.</string>
-    <string name="history_add">Add result</string>
-    <string name="history_choose_tile">Highest tile</string>
     <string name="history_edit_tile">Game #%1$d · highest tile</string>
     <string name="history_save">Save</string>
     <string name="history_delete_title">Delete game #%1$d from history?</string>
@@ -31,7 +37,9 @@
     <string name="cd_pause">Pause</string>
     <string name="resume">Resume</string>
     <string name="paused">Game paused</string>
-    <string name="stats_details">Score: %1$d\nBest: %2$d\nHighest tile on the board: %3$d</string>
+    <string name="game_won">You reached 2048! You can keep playing.</string>
+    <string name="game_over">No moves left. Start a new game.</string>
+    <string name="progress_error">Could not save or load game results. The app will retry when you return to the game.</string>
     <string name="close">Close</string>
     <string name="settings">Settings: app language</string>
     <string name="more">Game menu</string>
@@ -40,5 +48,5 @@
     <string name="rules_illustration">Diagram</string>
     <string name="rule_merge">Tiles with the same number add up: <b>2 + 2 = 4</b>.</string>
     <string name="rule_goal">Slide the board toward any edge. Two equal tiles merge when they meet. The goal is to make a <b>2048</b> tile.</string>
-    <string name="rule_demo">This is a demo board. Moves and scoring are not enabled yet.</string>
+    <string name="rule_scoring">Each merge adds the value of the new tile to your score. A 2 or a 4 appears after each successful move.</string>
 </resources>

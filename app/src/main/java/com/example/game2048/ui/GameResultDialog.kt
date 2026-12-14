@@ -27,9 +27,7 @@ class GameResultDialog : DialogFragment() {
 
         val current = args.getInt(TILE, 2)
         val tiles = ((1..11).map { 1 shl it } + current).distinct()
-        val title = if (id == 0L) getString(R.string.history_choose_tile)
-            else getString(R.string.history_edit_tile, id)
-        return builder.setTitle(title)
+        return builder.setTitle(getString(R.string.history_edit_tile, id))
             .setSingleChoiceItems(tiles.map { it.toString() }.toTypedArray(), tiles.indexOf(current), null)
             .setPositiveButton(R.string.history_save) { dialog, _ ->
                 val selected = (dialog as AlertDialog).listView.checkedItemPosition
@@ -46,14 +44,12 @@ class GameResultDialog : DialogFragment() {
         const val TILE = "tile"
         const val DELETE = "delete"
 
-        fun create(row: GameResult? = null, delete: Boolean = false) = GameResultDialog().apply {
+        fun create(row: GameResult, delete: Boolean = false) = GameResultDialog().apply {
             arguments = Bundle().apply {
-                if (row != null) {
-                    putLong(ID, row.id)
-                    putLong(FINISHED, row.finishedAtMillis)
-                    putInt(TILE, row.maxTile)
-                    putBoolean(DELETE, delete)
-                }
+                putLong(ID, row.id)
+                putLong(FINISHED, row.finishedAtMillis)
+                putInt(TILE, row.maxTile)
+                putBoolean(DELETE, delete)
             }
         }
     }

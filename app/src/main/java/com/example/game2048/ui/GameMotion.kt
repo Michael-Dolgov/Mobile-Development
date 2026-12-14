@@ -12,15 +12,15 @@ internal fun Context.motionScale(): Float {
     return Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f).coerceAtLeast(0f)
 }
 
-internal fun View.showPause(paused: Boolean, transition: Boolean) {
+internal fun View.showBoardOverlay(visible: Boolean, transition: Boolean) {
     animate().cancel()
     if (!transition || !isLaidOut || context.motionScale() == 0f) {
-        visibility = if (paused) View.VISIBLE else View.GONE
-        alpha = if (paused) 1f else 0f
+        visibility = if (visible) View.VISIBLE else View.GONE
+        alpha = if (visible) 1f else 0f
         return
     }
-    if (paused) visibility = View.VISIBLE
-    animate().alpha(if (paused) 1f else 0f)
+    if (visible) visibility = View.VISIBLE
+    animate().alpha(if (visible) 1f else 0f)
         .setDuration(resources.getInteger(R.integer.pause_fade_ms).toLong())
-        .withEndAction { if (!paused) visibility = View.GONE }.start()
+        .withEndAction { if (!visible) visibility = View.GONE }.start()
 }

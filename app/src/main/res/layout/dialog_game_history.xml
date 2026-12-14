@@ -7,6 +7,13 @@
     android:paddingTop="12dp"
     android:paddingEnd="24dp">
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/openOnlineStats"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/online_stats_title" />
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
